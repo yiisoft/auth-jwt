@@ -44,7 +44,7 @@ final class TokenRepository implements TokenRepositoryInterface
         foreach ($this->algorithmManager->list() as $index => $_algorithm) {
             /** @var int $index */
             if ($this->verifyToken($jws, $jwk, $index)) {
-                /** @var array<array-key, mixed>|null */
+                /** @var array<string, mixed>|null */
                 return Json::decode($jws->getPayload() ?? '');
             }
         }

@@ -17,6 +17,7 @@ final class FromSecret implements KeyFactoryInterface
 
     public function create(array $additionalValues = []): JWK
     {
+        /** @psalm-suppress DeprecatedMethod, MixedArgumentTypeCoercion */
         return JWKFactory::createFromSecret($this->secret, $additionalValues);
     }
 }

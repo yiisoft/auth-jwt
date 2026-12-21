@@ -19,6 +19,7 @@ final class FromCertificateFile implements KeyFactoryInterface
 
     public function create(array $additionalValues = []): JWK
     {
+        /** @psalm-suppress DeprecatedMethod, MixedArgumentTypeCoercion */
         return JWKFactory::createFromCertificateFile($this->file, $additionalValues);
     }
 }

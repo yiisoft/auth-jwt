@@ -23,8 +23,6 @@ use function reset;
  *
  * @link https://tools.ietf.org/html/rfc7519
  * @link https://jwt.io/
- *
- * @psalm-suppress DeprecatedInterface
  */
 final class JwtMethod implements AuthenticationMethodInterface, AuthenticatorWithChallengeInterface
 {
@@ -32,7 +30,7 @@ final class JwtMethod implements AuthenticationMethodInterface, AuthenticatorWit
     private string $queryParameterName = 'access-token';
 
     /**
-     * @psalm-var non-empty-string
+     * @var non-empty-string
      */
     private string $headerTokenPattern = '/^Bearer\s+(.*?)$/';
 
@@ -72,7 +70,7 @@ final class JwtMethod implements AuthenticationMethodInterface, AuthenticatorWit
         $this
             ->getClaimCheckerManager()
             ->check($claims);
-        return $this->identityRepository->findIdentity((string) $claims[$this->identifier]);
+        return $this->identityRepository->findIdentity((string) $claims[$this->identifier]); // @phpstan-ignore cast.string
     }
 
     public function challenge(ResponseInterface $response): ResponseInterface
@@ -105,10 +103,8 @@ final class JwtMethod implements AuthenticationMethodInterface, AuthenticatorWit
     }
 
     /**
-     * @param string $headerTokenPattern Regular expression to use for getting a token from authorization header.
+     * @param non-empty-string $headerTokenPattern Regular expression to use for getting a token from authorization header.
      * Token value should match first capturing group.
-     *
-     * @psalm-param non-empty-string $headerTokenPattern
      */
     public function withHeaderTokenPattern(string $headerTokenPattern): self
     {

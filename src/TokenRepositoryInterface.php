@@ -16,7 +16,7 @@ interface TokenRepositoryInterface
      * @param string $token Token to get claims from.
      * @param string|null $format
      *
-     * @return array|null
+     * @return mixed[]|null
      */
     public function getClaims(string $token, ?string &$format = null): ?array;
 }

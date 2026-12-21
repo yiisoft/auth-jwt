@@ -2,6 +2,7 @@
 
 ## 2.1.1 under development
 
+- Chg #103: Replace Psalm with PHPStan (@vjik)
 - Enh #96: Raise `yiisoft/auth` dependency to `^3.3` and additionally implement `AuthenticatorWithChallengeInterface`
   in `JwtMethod` (@vjik)
 - Enh #87: Explicitly import classes in "use" section (@mspirkov)

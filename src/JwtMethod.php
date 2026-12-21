@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Yiisoft\Auth\Jwt;
 
+use DateTimeImmutable;
 use Jose\Component\Checker\ClaimChecker;
 use Jose\Component\Checker\ClaimCheckerManager;
 use Jose\Component\Checker\ExpirationTimeChecker;
+use Psr\Clock\ClockInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Yiisoft\Auth\AuthenticationMethodInterface;
@@ -54,7 +56,16 @@ final class JwtMethod implements AuthenticationMethodInterface, AuthenticatorWit
         private TokenRepositoryInterface $tokenRepository,
         ?array $claimCheckers = null,
     ) {
-        $this->claimCheckers = $claimCheckers ?? [new ExpirationTimeChecker()];
+        $this->claimCheckers = $claimCheckers ?? [
+            new ExpirationTimeChecker(
+                new class implements ClockInterface {
+                    public function now(): DateTimeImmutable
+                    {
+                        return new DateTimeImmutable();
+                    }
+                },
+            ),
+        ];
     }
 
     public function authenticate(ServerRequestInterface $request): ?IdentityInterface

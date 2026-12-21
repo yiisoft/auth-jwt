@@ -19,6 +19,7 @@ final class FromPKCS12CertificateFile implements KeyFactoryInterface
 
     public function create(array $additionalValues = []): JWK
     {
+        /** @psalm-suppress DeprecatedMethod, MixedArgumentTypeCoercion */
         return JWKFactory::createFromPKCS12CertificateFile($this->file, $this->secret, $additionalValues);
     }
 }

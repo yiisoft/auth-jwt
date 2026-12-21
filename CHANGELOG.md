@@ -2,6 +2,8 @@
 
 ## 2.1.1 under development
 
+- Chg #104: Update `web-token/jwt-library` to `^4.0` (@vjik)
+- Chg #104: Update PHP version constraint to `8.2 - 8.6` (@vjik)
 - Enh #96: Raise `yiisoft/auth` dependency to `^3.3` and additionally implement `AuthenticatorWithChallengeInterface`
   in `JwtMethod` (@vjik)
 - Enh #87: Explicitly import classes in "use" section (@mspirkov)

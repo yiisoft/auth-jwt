@@ -19,6 +19,7 @@ final class FromKeyFile implements KeyFactoryInterface
 
     public function create(array $additionalValues = []): JWK
     {
+        /** @psalm-suppress DeprecatedMethod, MixedArgumentTypeCoercion */
         return JWKFactory::createFromKeyFile($this->file, $this->password, $additionalValues);
     }
 }

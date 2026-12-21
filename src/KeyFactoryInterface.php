@@ -16,6 +16,8 @@ interface KeyFactoryInterface
     /**
      * Create a key with additional values.
      *
+     * @param mixed[] $additionalValues Additional values.
+     *
      * @return JWK JSON Web Key.
      */
     public function create(array $additionalValues = []): JWK;

@@ -90,9 +90,24 @@ class JwtMethodTest extends TestCase
         $this->assertEquals(400, $authenticationMethod
             ->challenge($response)
             ->getStatusCode());
-        $this->assertNotEmpty($authenticationMethod
+        $this->assertEquals('Bearer realm="api"', $authenticationMethod
             ->challenge($response)
             ->getHeaderLine(Header::WWW_AUTHENTICATE));
+    }
+
+    public function testChallengeAddsHeaderInsteadOfOverwritingExistingOne(): void
+    {
+        $response = (new Response(401))->withHeader(Header::WWW_AUTHENTICATE, 'Basic realm="api"');
+        $identityRepository = new FakeIdentityRepository($this->createIdentity());
+        $authenticationMethod = new JwtMethod($identityRepository, $this->getTokenRepository());
+
+        $this->assertEquals(
+            [
+                'Basic realm="api"',
+                'Bearer realm="api"',
+            ],
+            $authenticationMethod->challenge($response)->getHeader(Header::WWW_AUTHENTICATE),
+        );
     }
 
     public function testCheckTokenIsExpired(): void

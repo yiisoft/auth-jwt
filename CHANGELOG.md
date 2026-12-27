@@ -6,6 +6,8 @@
   in `JwtMethod` (@vjik)
 - Enh #87: Explicitly import classes in "use" section (@mspirkov)
 - Enh #88: Remove unnecessary files from Composer package (@mspirkov)
+- Bug #102: Fix authentication scheme in `JwtMethod` challenge according to RFC 6750 and add `WWW-Authenticate` header
+  instead of overwriting it (@omarkhan2217)
 
 ## 2.1.0 August 20, 2024
 
